@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MODELO FICTÍCIO - NÃO TEM VALIDADE FISCAL. Dados de empresas, CNPJs e números inventados.
+  DPS (pedido de NFS-e Nacional) de comissão de corretagem de seguros, competência jan/2027.
+  Comissão R$ 2.000,00; ISS 5% suposto (depende do município); IBS+CBS 8,85% por fora.
+  Base: NT 004 v2.00, NT 005 v1.1, NT 007 v1.0 e NT 009 v1.01 do Portal da NFS-e
+  e tabela de cClassTrib da SVRS (consultada em 28/11/2026).
+  Marcação: [NOVO RTC] = campo criado pela reforma. [CONFIRMAR] = valor não confirmado em fonte oficial.
+-->
+<DPS xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01">
+  <infDPS Id="DPS520870721111111100011100001000000000000123">
+    <tpAmb>2</tpAmb>                       <!-- 2 = homologação (modelo de teste) -->
+    <dhEmi>2027-01-15T10:00:00-03:00</dhEmi>
+    <verAplic>ERP-SAGA-1.0</verAplic>
+    <serie>00001</serie>
+    <nDPS>123</nDPS>
+    <dCompet>2027-01-15</dCompet>
+    <tpEmit>1</tpEmit>                     <!-- 1 = prestador emite -->
+    <cLocEmi>5208707</cLocEmi>             <!-- Goiânia (IBGE) -->
+
+    <prest>                                <!-- Corretora (fictícia) -->
+      <CNPJ>11111111000111</CNPJ>
+      <IM>1234567</IM>
+      <regTrib>
+        <opSimpNac>1</opSimpNac>           <!-- 1 = não optante do Simples -->
+        <regEspTrib>0</regEspTrib>
+      </regTrib>
+    </prest>
+
+    <toma>                                 <!-- Seguradora que paga a comissão (fictícia) -->
+      <CNPJ>22222222000122</CNPJ>
+      <xNome>SEGURADORA EXEMPLO S.A.</xNome>
+      <end>
+        <endNac>
+          <cMun>3550308</cMun>             <!-- deve bater com o cadastro do CNPJ (NT 009, item 2.10) -->
+          <CEP>01000000</CEP>
+        </endNac>
+        <xLgr>AVENIDA EXEMPLO</xLgr>
+        <nro>100</nro>
+        <xBairro>CENTRO</xBairro>
+      </end>
+      <email>fiscal@seguradoraexemplo.com.br</email>
+    </toma>
+
+    <!-- [NOVO RTC] Destinatário diferente do tomador. Pela NT 009 (item 2.11) fica logo após o tomador.
+         [CONFIRMAR] Usar o segurado aqui para garantir o crédito dele (art. 228, §2º, LC 214) é leitura nossa. -->
+    <indDest>1</indDest>                   <!-- [NOVO RTC] 1 = destinatário não é o tomador -->
+    <dest>                                 <!-- [NOVO RTC] Segurado da apólice (fictício) -->
+      <CNPJ>33333333000133</CNPJ>
+      <xNome>CLIENTE SEGURADO EXEMPLO LTDA</xNome>
+      <end>
+        <endNac>
+          <cMun>5208707</cMun>             <!-- deve bater com o cadastro do CNPJ (NT 009, item 2.10) -->
+          <CEP>74000000</CEP>
+        </endNac>
+        <xLgr>RUA EXEMPLO</xLgr>
+        <nro>200</nro>
+        <xBairro>SETOR EXEMPLO</xBairro>
+      </end>
+      <email>financeiro@clienteexemplo.com.br</email>
+    </dest>
+
+    <serv>
+      <locPrest>
+        <cLocPrestacao>5208707</cLocPrestacao>
+      </locPrest>
+      <cServ>
+        <cTribNac>100102</cTribNac>        <!-- agenciamento, corretagem ou intermediação de seguros (lista oficial) -->
+        <xDescServ>Comissao de corretagem - apolice 0001234 - segurado Cliente Segurado Exemplo Ltda</xDescServ>
+        <cNBS>109061100</cNBS>             <!-- [CONFIRMAR] NBS 1.0906.11.00, visto só em fonte não oficial -->
+      </cServ>
+    </serv>
+
+    <valores>
+      <vServPrest>
+        <vServ>2000.00</vServ>             <!-- comissão -->
+      </vServPrest>
+      <trib>
+        <tribMun>                          <!-- ISS continua até 2032 -->
+          <tribISSQN>1</tribISSQN>         <!-- 1 = operação tributável -->
+          <tpRetISSQN>1</tpRetISSQN>       <!-- 1 = não retido -->
+          <pAliq>5.00</pAliq>              <!-- [CONFIRMAR] alíquota do município da corretora -->
+        </tribMun>
+        <!-- tribFed: PIS/COFINS deixam de existir em 2027. Retenções de IR/CSLL seguem a regra atual.
+             Pela NT 007, retenções de PIS/COFINS/CSLL somadas em vRetCSLL conforme tpRetPisCofins. -->
+        <totTrib>
+          <indTotTrib>0</indTotTrib>
+        </totTrib>
+      </trib>
+    </valores>
+
+    <IBSCBS>                               <!-- [NOVO RTC] Grupo inteiro da reforma -->
+      <finNFSe>0</finNFSe>                 <!-- [NOVO RTC] 0 = nota regular -->
+      <indFinal>0</indFinal>               <!-- [NOVO RTC] 0 = não é consumidor final (seguradora é empresa) -->
+      <cIndOp>000000</cIndOp>              <!-- [NOVO RTC] [CONFIRMAR] código do Anexo VII (não lido) -->
+      <indDoacao>0</indDoacao>             <!-- [NOVO RTC] 0 = não é doação; a tabela da SVRS exige o indicador para o 010002 -->
+      <valores>
+        <trib>
+          <gIBSCBS>
+            <CST>010</CST>                 <!-- [NOVO RTC] tributação com alíquotas uniformes -->
+            <cClassTrib>010002</cClassTrib><!-- [NOVO RTC] operações do serviço financeiro (NFS-e e DERE) -->
+          </gIBSCBS>
+        </trib>
+      </valores>
+    </IBSCBS>
+  </infDPS>
+  <!-- Assinatura digital (Signature) entra aqui -->
+</DPS>
+
+<!--
+  O QUE A NFS-e DEVOLVE CALCULADO (o emissor não envia), grupo NFSe/infNFSe/IBSCBS:
+    vBC      = 2000,00 - 100,00 (ISS)           = 1900,00   [NOVO RTC]
+    pIBSUF   = 0,05%   vIBSUF  = 0,95                       [NOVO RTC]
+    pIBSMun  = 0,05%   vIBSMun = 0,95                       [NOVO RTC]
+    vIBSTot  = 1,90                                         [NOVO RTC]
+    pCBS     = 8,75%   vCBS    = 166,25   [CONFIRMAR: 10,85 - 2 (ISS) - 0,1 (IBS)]  [NOVO RTC]
+    vTotNF   = vLiq 2000,00 + 166,25 + 1,90 = 2168,15      [NOVO RTC]
+-->

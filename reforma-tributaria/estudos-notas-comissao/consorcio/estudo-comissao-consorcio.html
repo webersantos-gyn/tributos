@@ -1,0 +1,210 @@
+<title>Comissão de consórcio na reforma</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: estudo fiscal para o gerente e a equipe
+   IDEA a ficha de enquadramento de um escritório fiscal: quem paga, quem emite, quanto, com que código
+   PICTURE o caminho da comissão (administradora -> concessionária -> consorciado) com a nota e o imposto em cada ponto
+   COLOUR pedra #e7e4df, preto, tijolo #c8371e, painéis brancos; noite #171513
+   TYPE Schibsted Grotesk 800 títulos + Schibsted Grotesk texto
+   LAYOUT laptop: título e conclusão no topo, fluxo largo abaixo, depois cálculo ao lado da escada de alíquotas; celular: tudo em uma coluna */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#141210,#eeeae4);--soft:light-dark(#57514a,#b3aba1);--rule:light-dark(#c9c3ba,#3d3833);--brick:light-dark(#c8371e,#ff6a4d);--brickbg:light-dark(#f6dcd4,#3a1e17);--hl:light-dark(#fff1a8,#4a4216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;max-width:20ch}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;max-width:72ch}
+.top{display:grid;gap:28px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--panel);padding:14px}
+.kpi b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:800;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--soft)}
+.kpi.hot b{color:var(--brick)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr) 120px minmax(0,1fr);align-items:stretch;margin-top:26px}
+.node{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.node.me{border:2px solid var(--brick)}
+.node small{display:block;color:var(--soft);font-size:13px}
+.node h3{font-size:19px}
+.node ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.arrow{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:13px;color:var(--soft);padding:6px}
+.arrow i{display:block;width:100%;height:2px;background:var(--brick);position:relative;margin:8px 0}
+.arrow i::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--brick)}
+.arrow.back i::after{right:auto;left:-1px;border-left-color:transparent;border-right:9px solid var(--brick)}
+.arrow b{color:var(--ink);font-size:14px}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.stair{display:grid;gap:6px;margin-top:6px}
+.st{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:15px}
+.st .bar{height:26px;background:var(--rule)}
+.st .bar div{height:100%;background:var(--brick)}
+.st.iss .bar div{background:color-mix(in srgb,var(--brick) 55%,var(--panel))}
+.st b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;border-radius:3px;white-space:nowrap}
+.t-lei{background:var(--panel);border:1px solid var(--rule)}
+.t-int{background:var(--hl)}
+.t-conf{background:var(--brickbg);color:var(--brick)}
+code{font-size:14px;overflow-wrap:anywhere}
+.law{display:grid;gap:0;border-top:2px solid var(--ink)}
+.law div{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.law b{font-weight:700}
+ol.pend{margin:0;padding-left:22px;columns:2;column-gap:36px}
+ol.pend li{break-inside:avoid;margin-bottom:12px}
+.files li{margin-bottom:6px}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{flex-direction:row;gap:10px;padding:10px 0}.arrow i{width:2px;height:28px;margin:0}.arrow i::after{right:-5px;top:auto;bottom:-1px;border:6px solid transparent;border-top:9px solid var(--brick)}.arrow.back i::after{left:-5px;top:-1px;bottom:auto;border:6px solid transparent;border-bottom:9px solid var(--brick)}}
+@media(max-width:760px){.top,.two{grid-template-columns:minmax(0,1fr)}ol.pend{columns:1}.law div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:600}}
+</style>
+
+<section class="band">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Comissão de venda de consórcio: 8,85% de IBS/CBS por fora em 2027</h1>
+<p class="lead">A comissão que a concessionária recebe da administradora entra no regime específico de serviços financeiros, com a mesma alíquota da administração de consórcio. Sai em NFS-e Nacional, com a administradora como tomadora e o consorciado como destinatário, CST 010 e cClassTrib 010002.</p>
+<p class="note">Estudo de 30/11/2026. Base: texto da LC 214/2025, LC 227/2026 e Decreto 12.955/2026 no repositório tributos. <span class="tag t-int">amarelo</span> = interpretação nossa, <span class="tag t-conf">vermelho</span> = a confirmar.</p>
+</div>
+<div class="kpis">
+<div class="kpi hot"><b>8,85%</b><span>IBS + CBS em 2027-28, com ISS</span></div>
+<div class="kpi"><b>R$ 252,24</b><span>sobre comissão de R$ 3.000 (exemplo)</span></div>
+<div class="kpi"><b>010 / 010002</b><span>CST / cClassTrib <span class="tag t-int">leitura</span></span></div>
+<div class="kpi"><b>12,50%</b><span>em 2033, já sem ISS</span></div>
+</div>
+</div>
+
+<div class="flow" aria-label="Caminho da comissão">
+<div class="node"><small>Tomadora (paga a comissão)</small><h3>Administradora de consórcio</h3>
+<ul><li>Recebe a NFS-e e deduz a comissão da própria base (art. 204, § 1º)</li><li>Precisa de nota individualizada por operação (Decreto, art. 299, § 1º)</li></ul></div>
+<div class="arrow"><b>paga a comissão</b><i></i>R$ 3.000 + IBS/CBS</div>
+<div class="node me"><small>Prestadora (emite a nota)</small><h3>Concessionária</h3>
+<ul><li>Intermediária de consórcio no regime específico (arts. 182, XV, e 183, § 2º, VI)</li><li>Emite NFS-e, paga ISS e IBS/CBS sobre a comissão (art. 206)</li></ul></div>
+<div class="arrow"><b>vende a cota</b><i></i>identificado na nota</div>
+<div class="node"><small>Destinatário (quadro novo da NFS-e)</small><h3>Consorciado</h3>
+<ul><li>Se for empresa do regime regular, toma crédito da CBS/IBS pagos (art. 206, § 2º)</li><li>Só se a nota o identificar (Decreto, art. 301, § 2º)</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap two">
+<div class="panel">
+<h2>Cálculo de uma comissão em 2027</h2>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th class="n">Valor</th><th>Como</th></tr></thead>
+<tbody>
+<tr><td>Comissão</td><td class="n">R$ 3.000,00</td><td>valor da operação (art. 206)</td></tr>
+<tr><td>ISS 5% <span class="tag t-conf">alíquota</span></td><td class="n">R$ 150,00</td><td>continua até 2032</td></tr>
+<tr><td>Base do IBS/CBS</td><td class="n">R$ 2.850,00</td><td>sem o ISS (art. 233, § 9º)</td></tr>
+<tr><td>CBS 8,75% <span class="tag t-int">conta</span></td><td class="n">R$ 249,38</td><td>10,85 − 2 (ISS) − 0,1 (IBS)</td></tr>
+<tr><td>IBS 0,05% UF + 0,05% município</td><td class="n">R$ 2,86</td><td>art. 344</td></tr>
+<tr class="tot"><td>Total da NFS-e</td><td class="n">R$ 3.252,24</td><td>comissão + IBS/CBS por fora</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px">Hoje, se a concessionária está no lucro real, a mesma comissão paga PIS/Cofins de 9,25% por dentro: R$ 277,50. Em 2027 o tributo vai destacado e somado na nota, então o contrato de comissão precisa dizer quem arca com ele <span class="tag t-conf">confirmar</span>.</p>
+</div>
+
+<div class="panel">
+<h2>Alíquota soma IBS + CBS até 2033</h2>
+<p class="note">Art. 233 (redação da LC 227). Enquanto houver ISS, a soma cai alguns pontos (§ 10). Mesma tabela da corretagem de seguros.</p>
+<div class="stair" id="stair"></div>
+<p class="note" style="margin-top:12px">2026 é o ano de teste: CBS 0,9% e IBS 0,1% (arts. 343 e 346). A divisão entre CBS e IBS a partir de 2029 depende de ato que ainda vai divulgar as alíquotas.</p>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Campos da NFS-e Nacional</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Campo</th><th>Tag</th><th>Valor no modelo</th><th>Situação</th></tr></thead>
+<tbody id="campos"></tbody>
+</table></div>
+<p class="note" style="margin-top:12px">Valores devolvidos pela NFS-e (vBC, vCBS, vIBSTot, vTotNF) seguem os nomes da NT 004, mesmo molde do modelo da corretora.</p>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap two">
+<div>
+<h2>Base legal</h2>
+<div class="law" id="law"></div>
+</div>
+<div>
+<h2>Arquivos do modelo</h2>
+<div class="panel">
+<p>Na pasta <code>consorcio-reforma</code> do canal, com dados fictícios:</p>
+<ul class="files">
+<li><code>modelo-dps-comissao-consorcio-2027.xml</code>: DPS com comentários em cada campo novo</li>
+<li><code>danfse-modelo-comissao-consorcio-2027.pdf</code>: DANFSe limpo</li>
+<li><code>danfse-modelo-comissao-consorcio-2027-campos-destacados.pdf</code>: 11 campos em amarelo, com tag do XML e legenda na página 2</li>
+</ul>
+<p class="note">Mesmo leiaute do modelo da corretora: DANFSe v2.0 (NT 008), grupo IBSCBS (NT 004, 005 e 009).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Pontos a confirmar</h2>
+<ol class="pend" id="pend"></ol>
+</div>
+</section>
+
+<script>
+{
+const anos=[["2027",10.85,2],["2028",10.85,2],["2029",11,1.8],["2030",11.15,1.6],["2031",11.30,1.4],["2032",11.50,1.2],["2033",12.50,0]];
+const fmt=v=>v.toFixed(2).replace(".",",")+"%";
+document.getElementById("stair").innerHTML=anos.map(([a,s,r])=>{const e=s-r;return `<div class="st ${r?"iss":""}"><span>${a}</span><div class="bar" title="soma ${fmt(s)}, menos ${fmt(r)} pelo ISS"><div style="width:${(e/12.5*100).toFixed(1)}%"></div></div><b>${fmt(e)}</b></div>`}).join("");
+
+const I='<span class="tag t-int">interpretação</span>',C='<span class="tag t-conf">confirmar</span>',L='<span class="tag t-lei">já existia</span>',N='<span class="tag t-lei">novo da reforma</span>';
+const campos=[
+["Tomador","<code>toma</code>","Administradora de consórcio",L],
+["Destinatário","<code>indDest</code> = 1, <code>dest</code>","Consorciado (CNPJ ou CPF)",N+" "+I],
+["Código de tributação nacional","<code>cTribNac</code>","100202 (10.02.02, contratos quaisquer) ou 100901 se a Saga usa representação",C],
+["NBS","<code>cNBS</code>","não achada para consórcio; opcional no 010002",C],
+["Descrição","<code>xDescServ</code>","grupo, cota e consorciado",I],
+["ISS","<code>tribMun</code>, <code>pAliq</code>","5% sobre R$ 3.000, sem retenção",L+" "+C],
+["CST / cClassTrib","<code>CST</code>, <code>cClassTrib</code>","010 / 010002, operações do serviço financeiro",N+" "+I],
+["Indicador de operação","<code>cIndOp</code>","Anexo VII da NT 009, não lido",C],
+["Consumidor final / doação","<code>indFinal</code>, <code>indDoacao</code>","0 / 0",N],
+["Base e alíquotas","<code>vBC</code>, <code>pCBS</code>, <code>pIBSUF</code>, <code>pIBSMun</code>","R$ 2.850; 8,75%; 0,05%; 0,05%",N+" "+I],
+["Total da nota","<code>vTotNF</code>","R$ 3.252,24",N]];
+document.getElementById("campos").innerHTML=campos.map(c=>`<tr><td data-l="Campo"><b>${c[0]}</b></td><td data-l="Tag">${c[1]}</td><td data-l="Valor">${c[2]}</td><td data-l="Situação">${c[3]}</td></tr>`).join("");
+
+const law=[
+["LC 214, art. 182, VII e XV","Administração e intermediação de consórcio são serviços financeiros."],
+["LC 214, art. 183, § 1º, XII, e § 2º, VI","Intermediárias de consórcio estão no regime específico, mesmo sem supervisão do Banco Central, quando prestam o serviço com habitualidade. É por aqui que a concessionária entra "+I+"."],
+["LC 214, art. 206","Intermediação de consórcio paga IBS/CBS sobre o valor da operação, com as alíquotas da administração de consórcio. § 2º: crédito ao adquirente do regime regular se o intermediário o identificar."],
+["LC 214, arts. 189 e 233 (LC 227)","Soma 10,85% em 2027-28, subindo até 12,50% em 2033. Base sem IBS, CBS e ISS; menos 2 pontos com ISS em 2027-28."],
+["LC 214, arts. 344 e 347","IBS de 0,05% estadual + 0,05% municipal em 2027-28; CBS reduzida em 0,1 ponto."],
+["LC 214, art. 204, § 1º","A administradora deduz da sua base o que paga de intermediação."],
+["Decreto 12.955, art. 299","A dedução exige documento fiscal idôneo, individualizável por operação; com consorciado do regime regular, ele deve estar identificado na DeRE da administradora. Sem isso, ela toma crédito."],
+["Decreto 12.955, art. 301, § 2º","O intermediário identifica no documento fiscal os consorciados e a CBS paga, para o crédito deles."]];
+document.getElementById("law").innerHTML=law.map(l=>`<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join("");
+
+const pend=[
+"<b>cClassTrib 010002 com o item 10.02.</b> A tabela não oficial liga o item 10.02 ao 000001 (regra geral) e ao 820007, não ao 010002. Se o emissor nacional recusar a combinação, é preciso consulta ou nota técnica.",
+"<b>Código de serviço.</b> Ver o que a concessionária usa hoje (10.02 ou 10.09) e manter.",
+"<b>NBS.</b> Não achei código de intermediação de consórcio; conferir no Anexo VIII da NT 009.",
+"<b>cIndOp.</b> Código do Anexo VII da NT 009, não lido.",
+"<b>Quem arca com o IBS/CBS por fora.</b> Rever com cada administradora a tabela de comissão para 2027.",
+"<b>Consorciado pessoa física.</b> O decreto manda identificar os consorciados; o crédito só vale para empresa do regime regular. Sugestão: identificar sempre.",
+"<b>Estorno de comissão</b> quando o consorciado desiste: cancelar a nota ou emitir ajuste.",
+"<b>Momento do fato gerador.</b> A administradora apura pelo caixa (art. 204); para o intermediário a lei não diz, vale a regra geral.",
+"<b>Alíquota de ISS</b> do município de cada concessionária e local de incidência do IBS.",
+"<b>Divisão 8,75% CBS / 0,1% IBS</b> é conta nossa até o ato que divulga as alíquotas do setor financeiro."];
+document.getElementById("pend").innerHTML=pend.map(p=>`<li>${p}</li>`).join("");
+}
+</script>

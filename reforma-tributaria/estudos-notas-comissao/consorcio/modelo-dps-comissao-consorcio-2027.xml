@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MODELO FICTÍCIO - NÃO TEM VALIDADE FISCAL. Empresas, CNPJs e números inventados.
+  DPS (pedido de NFS-e Nacional) de comissão pela venda de cota de consórcio, competência jan/2027.
+  Prestador: concessionária (intermediária). Tomador: administradora de consórcio que paga a comissão.
+  Destinatário: consorciado (cliente que comprou a cota).
+  Comissão R$ 3.000,00; ISS 5% suposto (depende do município); IBS+CBS 8,85% por fora.
+  Base legal: LC 214/2025 arts. 182 XV, 183 §2º VI, 189, 206, 233 (redação LC 227/2026), 344 e 347;
+  Decreto 12.955/2026 arts. 299 e 301. Leiaute: NT 004/005/007/009 da NFS-e (mesmo molde do modelo da corretora).
+  Marcação: [NOVO RTC] = campo criado pela reforma. [CONFIRMAR] = valor não confirmado em fonte oficial.
+-->
+<DPS xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01">
+  <infDPS Id="DPS520870721111111100011100001000000000000456">
+    <tpAmb>2</tpAmb>                       <!-- 2 = homologação (modelo de teste) -->
+    <dhEmi>2027-01-20T10:00:00-03:00</dhEmi>
+    <verAplic>ERP-SAGA-1.0</verAplic>
+    <serie>00001</serie>
+    <nDPS>456</nDPS>
+    <dCompet>2027-01-20</dCompet>
+    <tpEmit>1</tpEmit>                     <!-- 1 = prestador emite -->
+    <cLocEmi>5208707</cLocEmi>             <!-- Goiânia (IBGE) -->
+
+    <prest>                                <!-- Concessionária (fictícia) -->
+      <CNPJ>11111111000111</CNPJ>
+      <IM>1234567</IM>
+      <regTrib>
+        <opSimpNac>1</opSimpNac>           <!-- 1 = não optante do Simples -->
+        <regEspTrib>0</regEspTrib>
+      </regTrib>
+    </prest>
+
+    <toma>                                 <!-- Administradora de consórcio que paga a comissão (fictícia) -->
+      <CNPJ>22222222000122</CNPJ>
+      <xNome>ADMINISTRADORA DE CONSORCIO EXEMPLO LTDA</xNome>
+      <end>
+        <endNac>
+          <cMun>3550308</cMun>             <!-- deve bater com o cadastro do CNPJ (NT 009, item 2.10) -->
+          <CEP>01000000</CEP>
+        </endNac>
+        <xLgr>AVENIDA EXEMPLO</xLgr>
+        <nro>100</nro>
+        <xBairro>CENTRO</xBairro>
+      </end>
+      <email>fiscal@consorcioexemplo.com.br</email>
+    </toma>
+
+    <!-- [NOVO RTC] Destinatário diferente do tomador (NT 009, item 2.11: logo após o tomador).
+         O Decreto 12.955, art. 301, § 2º, manda o intermediário identificar "em documento fiscal" os
+         consorciados e a CBS paga, para o consorciado do regime regular tomar crédito.
+         [CONFIRMAR] Usar o grupo dest para isso é leitura nossa; a NT não fala de consórcio. -->
+    <indDest>1</indDest>                   <!-- [NOVO RTC] 1 = destinatário não é o tomador -->
+    <dest>                                 <!-- [NOVO RTC] Consorciado (fictício) -->
+      <CNPJ>33333333000133</CNPJ>
+      <xNome>CLIENTE CONSORCIADO EXEMPLO LTDA</xNome>
+      <end>
+        <endNac>
+          <cMun>5208707</cMun>             <!-- deve bater com o cadastro do CNPJ (NT 009, item 2.10) -->
+          <CEP>74000000</CEP>
+        </endNac>
+        <xLgr>RUA EXEMPLO</xLgr>
+        <nro>200</nro>
+        <xBairro>SETOR EXEMPLO</xBairro>
+      </end>
+      <email>financeiro@clienteexemplo.com.br</email>
+    </dest>
+
+    <serv>
+      <locPrest>
+        <cLocPrestacao>5208707</cLocPrestacao>
+      </locPrest>
+      <cServ>
+        <!-- [CONFIRMAR] 10.02.02 = intermediação de contratos quaisquer. Alternativa: 10.09.01 (representação),
+             se for o que a concessionária usa hoje. Não há código próprio de consórcio na lista. -->
+        <cTribNac>100202</cTribNac>
+        <xDescServ>Comissao de intermediacao de consorcio - grupo 1234 cota 056 - consorciado Cliente Consorciado Exemplo Ltda</xDescServ>
+        <!-- cNBS: [CONFIRMAR] não achei NBS de intermediação de consórcio. Para o cClassTrib 010002 a NBS
+             aparece como opcional; se o emissor exigir, conferir no Anexo VIII da NT 009. -->
+      </cServ>
+    </serv>
+
+    <valores>
+      <vServPrest>
+        <vServ>3000.00</vServ>             <!-- comissão -->
+      </vServPrest>
+      <trib>
+        <tribMun>                          <!-- ISS continua até 2032 -->
+          <tribISSQN>1</tribISSQN>         <!-- 1 = operação tributável -->
+          <tpRetISSQN>1</tpRetISSQN>       <!-- 1 = não retido -->
+          <pAliq>5.00</pAliq>              <!-- [CONFIRMAR] alíquota do município da concessionária -->
+        </tribMun>
+        <!-- tribFed: PIS/COFINS deixam de existir em 2027. IR/CSLL seguem a regra atual. -->
+        <totTrib>
+          <indTotTrib>0</indTotTrib>
+        </totTrib>
+      </trib>
+    </valores>
+
+    <IBSCBS>                               <!-- [NOVO RTC] Grupo inteiro da reforma -->
+      <finNFSe>0</finNFSe>                 <!-- [NOVO RTC] 0 = nota regular -->
+      <indFinal>0</indFinal>               <!-- [NOVO RTC] 0 = não é consumidor final (administradora é empresa) -->
+      <cIndOp>000000</cIndOp>              <!-- [NOVO RTC] [CONFIRMAR] código do Anexo VII (não lido) -->
+      <indDoacao>0</indDoacao>             <!-- [NOVO RTC] 0 = não é doação; a tabela pede o indicador para o 010002 -->
+      <valores>
+        <trib>
+          <gIBSCBS>
+            <CST>010</CST>                 <!-- [NOVO RTC] tributação com alíquotas uniformes -->
+            <cClassTrib>010002</cClassTrib><!-- [NOVO RTC] [CONFIRMAR] operações do serviço financeiro (NFS-e e DeRE) -->
+          </gIBSCBS>
+        </trib>
+      </valores>
+    </IBSCBS>
+  </infDPS>
+  <!-- Assinatura digital (Signature) entra aqui -->
+</DPS>
+
+<!--
+  O QUE A NFS-e DEVOLVE CALCULADO (o emissor não envia), grupo NFSe/infNFSe/IBSCBS:
+    vBC      = 3000,00 - 150,00 (ISS)           = 2850,00   [NOVO RTC]
+    pIBSUF   = 0,05%   vIBSUF  = 1,43                       [NOVO RTC]
+    pIBSMun  = 0,05%   vIBSMun = 1,43                       [NOVO RTC]
+    vIBSTot  = 2,86                                         [NOVO RTC]
+    pCBS     = 8,75%   vCBS    = 249,38   [CONFIRMAR: 10,85 - 2 (ISS) - 0,1 (IBS)]  [NOVO RTC]
+    vTotNF   = vLiq 3000,00 + 249,38 + 2,86 = 3252,24      [NOVO RTC]
+-->
